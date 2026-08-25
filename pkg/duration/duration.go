@@ -2,6 +2,7 @@ package duration
 
 import (
 	"math"
+	"reflect"
 	"strconv"
 	"time"
 )
@@ -113,4 +114,17 @@ func (d *Duration) Duration() time.Duration {
 
 func (d *Duration) Seconds() int64 {
 	return d.s
+}
+
+func DurationDecodeHook(from, to reflect.Type, data any) (any, error) {
+	if from.Kind() != reflect.String {
+		return data, nil
+	}
+
+	durationType := reflect.TypeFor[Duration]()
+	if to != durationType && to != reflect.PointerTo(durationType) {
+		return data, nil
+	}
+
+	return New(data.(string))
 }

@@ -2,6 +2,7 @@ package duration_test
 
 import (
 	"fmt"
+	"reflect"
 	"testing"
 
 	"github.com/go-openapi/testify/v2/require"
@@ -66,4 +67,33 @@ func TestNewDuration(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestDurationDecodeHook(t *testing.T) {
+	res, err := duration.DurationDecodeHook(
+		reflect.TypeFor[string](),
+		reflect.TypeFor[duration.Duration](),
+		"1h28m",
+	)
+	require.NoError(t, err)
+	require.Equal(t, int64(5280), res.(*duration.Duration).Seconds())
+}
+
+func TestDurationDecodeHook_UnrelatedType(t *testing.T) {
+	res, err := duration.DurationDecodeHook(
+		reflect.TypeFor[int](),
+		reflect.TypeFor[duration.Duration](),
+		123,
+	)
+	require.NoError(t, err)
+	require.Equal(t, 123, res)
+}
+
+func TestDurationDecodeHook_InvalidDuration(t *testing.T) {
+	_, err := duration.DurationDecodeHook(
+		reflect.TypeFor[string](),
+		reflect.TypeFor[duration.Duration](),
+		"invalid-size",
+	)
+	require.ErrorIs(t, err, duration.ErrInvalidDuration)
 }

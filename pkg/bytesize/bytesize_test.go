@@ -3,6 +3,7 @@ package bytesize_test
 import (
 	"fmt"
 	"math"
+	"reflect"
 	"testing"
 
 	"github.com/go-openapi/testify/v2/require"
@@ -85,4 +86,33 @@ func TestString(t *testing.T) {
 			require.Equal(t, tt.wantSI, res.SI())
 		})
 	}
+}
+
+func TestByteSizeDecodeHook(t *testing.T) {
+	res, err := bytesize.ByteSizeDecodeHook(
+		reflect.TypeFor[string](),
+		reflect.TypeFor[*bytesize.ByteSize](),
+		"9MB",
+	)
+	require.NoError(t, err)
+	require.Equal(t, int64(9000000), res.(*bytesize.ByteSize).Bytes())
+}
+
+func TestByteSizeDecodeHook_UnrelatedType(t *testing.T) {
+	res, err := bytesize.ByteSizeDecodeHook(
+		reflect.TypeFor[int](),
+		reflect.TypeFor[bytesize.ByteSize](),
+		123,
+	)
+	require.NoError(t, err)
+	require.Equal(t, 123, res)
+}
+
+func TestByteSizeDecodeHook_InvalidSize(t *testing.T) {
+	_, err := bytesize.ByteSizeDecodeHook(
+		reflect.TypeFor[string](),
+		reflect.TypeFor[bytesize.ByteSize](),
+		"invalid-size",
+	)
+	require.ErrorIs(t, err, bytesize.ErrInvalidSize)
 }

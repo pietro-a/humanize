@@ -3,6 +3,7 @@ package bytesize
 import (
 	"fmt"
 	"math"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -125,4 +126,17 @@ func (s *ByteSize) SI() string {
 
 func (s *ByteSize) String() string {
 	return s.IEC()
+}
+
+func ByteSizeDecodeHook(from, to reflect.Type, data any) (any, error) {
+	if from.Kind() != reflect.String {
+		return data, nil
+	}
+
+	byteSizeType := reflect.TypeFor[ByteSize]()
+	if to != byteSizeType && to != reflect.PointerTo(byteSizeType) {
+		return data, nil
+	}
+
+	return New(data.(string))
 }
