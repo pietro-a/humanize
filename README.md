@@ -74,3 +74,5 @@ size.String() // same as size.IEC()
 ## License
 
 See [LICENSE](LICENSE).
+
+[![Go Reference](https://pkg.go.dev/badge/github.com/pietro-a/humanize.svg)](https://pkg.go.dev/github.com/pietro-a/humanize)
