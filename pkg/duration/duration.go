@@ -1,3 +1,4 @@
+// Package duration provides parsing of human-readable time durations.
 package duration
 
 import (
@@ -13,8 +14,8 @@ const (
 	hour       = 60 * min
 	day        = 24 * hour
 
-	nano       int64 = 1e9
-	MaxSeconds       = math.MaxInt64 / nano
+	// MaxSeconds is the maximum number of seconds representable by time.Duration.
+	MaxSeconds = math.MaxInt64 / int64(1e9)
 )
 
 const (
@@ -24,11 +25,17 @@ const (
 	unitDays
 )
 
+// Duration represents a time duration specified in seconds.
 type Duration struct {
 	s int64
 	d time.Duration
 }
 
+// New parses a human-readable duration.
+//
+// Supported units are seconds (s), minutes (m), hours (h), and days (d).
+// A number without a unit is interpreted as seconds. Each unit may be
+// specified at most once.
 func New(s string) (*Duration, error) {
 	if s == "" {
 		return nil, ErrInvalidDuration
@@ -108,14 +115,18 @@ func New(s string) (*Duration, error) {
 	}, nil
 }
 
+// Duration returns the value as a time.Duration.
 func (d *Duration) Duration() time.Duration {
 	return d.d
 }
 
+// Seconds returns the duration in seconds.
 func (d *Duration) Seconds() int64 {
 	return d.s
 }
 
+// DurationDecodeHook returns a mapstructure decode hook for converting
+// string values to Duration or *Duration.
 func DurationDecodeHook(from, to reflect.Type, data any) (any, error) {
 	if from.Kind() != reflect.String {
 		return data, nil

@@ -1,3 +1,4 @@
+// Package bytesize provides parsing and formatting of human-readable byte sizes.
 package bytesize
 
 import (
@@ -10,14 +11,23 @@ import (
 )
 
 const (
-	B   int64 = 1
-	KB  int64 = 1e3
+	// B is the size of one byte.
+	B int64 = 1
+	// KB is the size of one kilobyte according to the SI convention.
+	KB int64 = 1e3
+	// KiB is the size of one kibibyte according to the IEC convention.
 	KiB int64 = 1 << 10
-	MB  int64 = 1e6
+	// MB is the size of one megabyte according to the SI convention.
+	MB int64 = 1e6
+	// MiB is the size of one mebibyte according to the IEC convention.
 	MiB int64 = 1 << 20
-	GB  int64 = 1e9
+	// GB is the size of one gigabyte according to the SI convention.
+	GB int64 = 1e9
+	// GiB is the size of one gibibyte according to the IEC convention.
 	GiB int64 = 1 << 30
-	TB  int64 = 1e12
+	// TB is the size of one terabyte according to the SI convention.
+	TB int64 = 1e12
+	// TiB is the size of one tebibyte according to the IEC convention.
 	TiB int64 = 1 << 40
 )
 
@@ -25,10 +35,17 @@ var (
 	reByteSize = regexp.MustCompile(`^(\d+)(B|kB|KB|KiB|MB|MiB|GB|GiB|TB|TiB)?$`)
 )
 
+// ByteSize represents a size in bytes.
 type ByteSize struct {
 	b int64
 }
 
+// New parses a human-readable byte size.
+//
+// A number without a unit is interpreted as bytes.
+// SI units use powers of 1000, while IEC units use powers of 1024.
+// The JEDEC convention for kilobytes is also supported, where KB means
+// 1024 bytes.
 func New(s string) (*ByteSize, error) {
 	m := reByteSize.FindStringSubmatch(s)
 	if m == nil {
@@ -72,10 +89,12 @@ func New(s string) (*ByteSize, error) {
 	}, nil
 }
 
+// Bytes returns the size in bytes.
 func (s *ByteSize) Bytes() int64 {
 	return s.b
 }
 
+// IEC returns the size formatted using IEC units.
 func (s *ByteSize) IEC() string {
 	var (
 		unit string
@@ -100,6 +119,7 @@ func (s *ByteSize) IEC() string {
 	return strings.TrimSuffix(fmt.Sprintf("%.2f", float64(s.b)/float64(size)), ".00") + unit
 }
 
+// SI returns the size formatted using SI units.
 func (s *ByteSize) SI() string {
 	var (
 		unit string
@@ -124,10 +144,13 @@ func (s *ByteSize) SI() string {
 	return strings.TrimSuffix(fmt.Sprintf("%.2f", float64(s.b)/float64(size)), ".00") + unit
 }
 
+// String returns the size formatted using IEC units.
 func (s *ByteSize) String() string {
 	return s.IEC()
 }
 
+// ByteSizeDecodeHook returns a mapstructure decode hook for converting
+// string values to ByteSize or *ByteSize.
 func ByteSizeDecodeHook(from, to reflect.Type, data any) (any, error) {
 	if from.Kind() != reflect.String {
 		return data, nil
