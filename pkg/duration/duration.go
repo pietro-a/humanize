@@ -28,7 +28,7 @@ type Duration struct {
 	d time.Duration
 }
 
-func NewDuration(s string) (*Duration, error) {
+func New(s string) (*Duration, error) {
 	if s == "" {
 		return nil, ErrInvalidDuration
 	}

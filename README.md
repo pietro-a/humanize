@@ -1,17 +1,17 @@
 # humanize
 
-Small Go helpers for parsing human-readable values from configuration.
+Small Go helpers for parsing and formatting human-readable values from configuration.
 
-Currently, `humanize` provides a duration package for parsing time intervals such as `1h28m`, `3600s`, or `28` (seconds).
+Currently, `humanize` provides duration and byte-size packages.
 
 ## Duration
 
 Package: `github.com/pietro-a/humanize/pkg/duration`
 
-Parse human-readable durations into seconds and `time.Duration`:
+Parse human-readable durations such as `1h28m`, `3600s`, or `28` (seconds) into seconds and `time.Duration`:
 
 ```go
-d, err := duration.NewDuration("1h28m")
+d, err := duration.New("1h28m")
 if err != nil {
     // handle error
 }
@@ -25,20 +25,51 @@ Supported units:
 * `s` — seconds
 * `m` — minutes
 * `h` — hours
-* `d` — days (24 hours)
+* `d` — days
 
-A number without a unit is interpreted as seconds:
-
-```text
-28       → 28 seconds
-3600s    → 3600 seconds
-1h28m    → 5280 seconds
-1d2h     → 93600 seconds
-```
-
-Each unit can be specified at most once, so values such as `1h2m2h` are rejected.
+A number without a unit is interpreted as seconds. Each unit can be specified at most once, so values such as `1h2m2h` are rejected.
 
 An empty value, malformed input, negative values, and durations that exceed the range of `time.Duration` are rejected.
+
+## Byte size
+
+Package: `github.com/pietro-a/humanize/pkg/bytesize`
+
+Parse human-readable byte sizes such as `120MiB`, `10GB`, or `4096`:
+
+```go
+size, err := bytesize.New("120MiB")
+if err != nil {
+    // handle error
+}
+
+size.Bytes() // 125829120
+```
+
+Supported units:
+
+| Unit  | Meaning                 |
+| ----- | ----------------------- |
+| `B`   | bytes                   |
+| `kB`  | kilobytes (1000 bytes)  |
+| `KB`  | kilobytes (1024 bytes)  |
+| `KiB` | kibibytes (1024 bytes)  |
+| `MB`  | megabytes (1000² bytes) |
+| `MiB` | mebibytes (1024² bytes) |
+| `GB`  | gigabytes (1000³ bytes) |
+| `GiB` | gibibytes (1024³ bytes) |
+| `TB`  | terabytes (1000⁴ bytes) |
+| `TiB` | tebibytes (1024⁴ bytes) |
+
+A number without a unit is interpreted as bytes.
+
+Byte sizes can be formatted using either IEC or SI units:
+
+```go
+size.IEC() // "114.98GiB"
+size.SI()  // "123.46GB"
+size.String() // same as size.IEC()
+```
 
 ## License
 

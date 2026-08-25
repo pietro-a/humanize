@@ -53,7 +53,7 @@ var durationTests = []struct {
 func TestNewDuration(t *testing.T) {
 	for _, tt := range durationTests {
 		t.Run(tt.description, func(t *testing.T) {
-			res, err := duration.NewDuration(tt.in)
+			res, err := duration.New(tt.in)
 			switch tt.err {
 			case nil:
 				require.NoError(t, err)
