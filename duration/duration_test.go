@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/go-openapi/testify/v2/require"
-	"github.com/pietro-a/humanize/pkg/duration"
+	"github.com/pietro-a/humanize/duration"
 )
 
 const (

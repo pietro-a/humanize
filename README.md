@@ -1,12 +1,17 @@
 # humanize
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/pietro-a/humanize.svg)](https://pkg.go.dev/github.com/pietro-a/humanize)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/pietro-a/humanize?style=flat-square)](https://github.com/pietro-a/humanize)
+[![Latest Release](https://img.shields.io/github/v/release/pietro-a/humanize?style=flat-square)](https://github.com/pietro-a/humanize/releases)
+[![License](https://img.shields.io/github/license/pietro-a/humanize?style=flat-square)](https://github.com/pietro-a/humanize/blob/main/LICENSE)
+
 Small Go helpers for parsing and formatting human-readable values from configuration.
 
 Currently, `humanize` provides duration and byte-size packages.
 
 ## Duration
 
-Package: `github.com/pietro-a/humanize/pkg/duration`
+Package: `github.com/pietro-a/humanize/duration`
 
 Parse human-readable durations such as `1h28m`, `3600s`, or `28` (seconds) into seconds and `time.Duration`:
 
@@ -33,7 +38,7 @@ An empty value, malformed input, negative values, and durations that exceed the 
 
 ## Byte size
 
-Package: `github.com/pietro-a/humanize/pkg/bytesize`
+Package: `github.com/pietro-a/humanize/bytesize`
 
 Parse human-readable byte sizes such as `120MiB`, `10GB`, or `4096`:
 
@@ -74,5 +79,3 @@ size.String() // same as size.IEC()
 ## License
 
 See [LICENSE](LICENSE).
-
-[![Go Reference](https://pkg.go.dev/badge/github.com/pietro-a/humanize.svg)](https://pkg.go.dev/github.com/pietro-a/humanize)

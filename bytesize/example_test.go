@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/pietro-a/humanize/pkg/bytesize"
+	"github.com/pietro-a/humanize/bytesize"
 )
 
 func ExampleByteSize() {

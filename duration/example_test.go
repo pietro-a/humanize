@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/pietro-a/humanize/pkg/duration"
+	"github.com/pietro-a/humanize/duration"
 )
 
 func ExampleNew() {

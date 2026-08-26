@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/go-openapi/testify/v2/require"
-	"github.com/pietro-a/humanize/pkg/bytesize"
+	"github.com/pietro-a/humanize/bytesize"
 )
 
 var sizeTests = []struct {
